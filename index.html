@@ -1775,23 +1775,32 @@ function doPost(e) {
     }
 
     async function verifyEditorCode() {
-      if (!gasUrl()) return showToast("Chưa có đường dẫn Apps Script.", "warn");
-      try {
-        const data = await callGas({ action: "verify" });
-        currentAuth = data.user || { role: "VIEWER", allowedXdv: [], name: "Khách xem" };
-        const banner = document.getElementById("auth-status-banner");
-        if (banner) {
-          const scope = currentAuth.role === "ADMIN" ? "Tất cả 3 XDV & Chốt sổ" : currentAuth.allowedXdv.join(", ");
-          banner.innerHTML = `Quyền hiện tại: <strong class="text-emerald-700">${currentAuth.name} (${currentAuth.role})</strong> — Được nhập: <strong>${scope}</strong>`;
-        }
-        applyAuthToInputUI();
-        showToast(`Đã xác thực: ${currentAuth.name} (${currentAuth.role})`, "success");
-      } catch (e) {
-        currentAuth = { role: "VIEWER", allowedXdv: [], name: "Khách xem" };
-        applyAuthToInputUI();
-        showToast(`Xác thực thất bại: ${e.message}`, "warn");
-      }
+  if (!gasUrl()) return showToast("Chưa có đường dẫn Apps Script.", "warn");
+  const codeInput = document.getElementById("editor-code-input") || document.getElementById("auth-code-input");
+  const code = codeInput ? codeInput.value.trim() : "";
+  try {
+    const url = new URL(gasUrl());
+    url.searchParams.set("action", "verify");
+    if (code) url.searchParams.set("code", code);
+
+    const res = await fetch(url.toString(), { method: "GET", redirect: "follow" });
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+    const data = await res.json();
+
+    currentAuth = data.user || { role: "VIEWER", allowedXdv: [], name: "Khách xem" };
+    const banner = document.getElementById("auth-status-banner");
+    if (banner) {
+      const scope = currentAuth.role === "ADMIN" ? "Tất cả 3 XDV & Chốt sổ" : (currentAuth.allowedXdv || []).join(", ");
+      banner.innerHTML = `Quyền hiện tại: <strong class="text-emerald-700">${currentAuth.name} (${currentAuth.role})</strong> — Được nhập: <strong>${scope}</strong>`;
     }
+    applyAuthToInputUI();
+    showToast(`Đã xác thực: ${currentAuth.name} (${currentAuth.role})`, "success");
+  } catch (e) {
+    currentAuth = { role: "VIEWER", allowedXdv: [], name: "Khách xem" };
+    applyAuthToInputUI();
+    showToast(`Xác thực thất bại: ${e.message}`, "warn");
+  }
+}
 
     // Call applyAuthToInputUI whenever input form is rendered
     const _origRenderInputForm = renderInputForm;
