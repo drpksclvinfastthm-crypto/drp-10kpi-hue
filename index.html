@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Ban DRP_Vinfast Huế_Kiểm soát 10 KPI (v16.6)</title>
+  <title>Ban DRP_Vinfast Huế_Kiểm soát 10 KPI (v16.7)</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
   <script>
@@ -409,7 +409,7 @@
 
         <div class="px-5 py-4 bg-slate-50 border-t border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div class="text-xs text-slate-600 leading-relaxed">
-            <strong>Quy tắc chốt sổ:</strong> Lịch nhập Thứ 6 • Khóa sổ <strong>17:00 Thứ 7</strong> • Cắt sổ 2026 tại <strong>31/12/2026</strong> • W01/2027 gộp <strong>01–03/01/2027</strong> (10 ngày).
+            <strong>Quy tắc chốt sổ:</strong> Lịch nhập Thứ 6 • Khóa sổ <strong>17:00 Thứ 7</strong> • Cắt sổ 2026 tại <strong>31/12/2026</strong> • W01/2027 gộp <strong>01–03/01/2027</strong> (3 ngày).
           </div>
           <div class="flex flex-wrap gap-2">
             <button id="btn-lock-saturday" onclick="simulateSaturdayLock()" class="px-4 py-2.5 rounded-xl bg-amber-500 text-white text-xs sm:text-sm font-bold hover:bg-amber-600 transition cursor-pointer disabled:opacity-50">
@@ -679,7 +679,7 @@ function doPost(e) {
   </main>
 
   <footer class="bg-white border-t border-slate-200 py-4 px-6 text-center text-xs text-slate-500 mt-auto">
-    <strong>Ban DRP_Vinfast Huế_Kiểm soát 10 KPI (v16.6)</strong> • Bắt đầu từ W01/2026 • Cắt sổ 2026: 31/12/2026 • W01/2027 gộp 01–03/01/2027 (10 ngày)
+    <strong>Ban DRP_Vinfast Huế_Kiểm soát 10 KPI (v16.7)</strong> • Bắt đầu từ W01/2026 • Cắt sổ 2026: 31/12/2026 • W01/2027 gộp 01–03/01/2027 (3 ngày)
   </footer>
 
   <script>
@@ -720,7 +720,7 @@ function doPost(e) {
       { stt: 3, id: "KPI_03", name: "Tỷ lệ SC đúng lần đầu", target: 96, op: ">=", weight: 15, fail: 50 },
       { stt: 4, id: "KPI_04", name: "Chỉ số hài lòng KH NES", target: 70, op: ">=", weight: 20, fail: 50 },
       { stt: 5, id: "KPI_05", name: "Đáp ứng đặt hẹn", target: 95, op: ">=", weight: 5, fail: 80 },
-      { stt: 6, id: "KPI_06", name: "Hoàn thành chiến dịch", target: 80, op: ">=", weight: 10, fail: 50 },
+      { stt: 6, id: "KPI_06", name: "Hoàn thành chiến dịch", target: 80, op: ">=", weight: 10, fail: 70 },
       { stt: 7, id: "KPI_07", name: "Đáp ứng cấp bậc", target: 98, op: ">=", weight: 5, fail: 80 },
       { stt: 8, id: "KPI_08", name: "Tỷ lệ thi đạt", target: 95, op: ">=", weight: 5, fail: 80 },
       { stt: 9, id: "KPI_09", name: "Tỷ lệ trả về BH", target: 1.0, op: "<=", weight: 5, fail: 1.0 },
@@ -732,15 +732,16 @@ function doPost(e) {
       "W41":[[97.0,22.89,100.0,100.0,86.67,0.0,50.0,100.0,0.0,92.68,88.0],[95.0,16.02,100.0,100.0,91.07,0.0,57.0,100.0,null,80.0,85.0],[93.0,15.2,100.0,100.0,84.85,0.0,67.0,100.0,null,67.86,85.0]],
       "W42":[[97.0,19.52,92.86,64.29,95.54,15.0,60.0,100.0,0.0,92.68,81.0],[95.0,15.57,96.55,91.95,100.0,39.0,70.0,100.0,0.0,89.42,93.0],[93.0,13.82,100.0,100.0,92.0,64.0,87.5,100.0,0.0,57.38,101.0]],
       "W43":[[97.0,19.05,96.0,78.67,97.39,31.0,60.0,100.0,11.11,94.04,75.93],[95.0,12.59,97.96,93.88,98.41,64.0,70.0,100.0,0.0,91.36,96.75],[93.0,14.94,100.0,100.0,94.2,65.0,87.5,100.0,20.0,83.15,90.35]],
-      "W44":[[94.0,18.48,96.77,82.8,97.83,53.0,60.0,100.0,14.29,98.04,82.46],[94.0,13.72,97.22,94.44,98.11,70.0,70.0,100.0,10.0,93.14,94.22],[94.0,12.93,100.0,100.0,94.51,100.0,87.5,100.0,14.29,88.28,105.06]],
+      "W44":[[94.0,18.66,97.22,84.57,97.91,56.0,60.0,100,1.61,98.94],[94.0,13.28,97.37,94.74,98.75,82.0,70.0,100,1.09,99.6],[94.0,12.18,100,100,94.57,100,87.5,100,0.47,94.27]],
       "W45":[[94.0,17.69,100.0,98.99,93.94,81.0,60.0,100.0,6.84,100.0,98.4],[94.0,6.8,100.0,99.49,94.12,94.0,70.0,100.0,6.58,67.74,105.81],[94.0,4.4,100.0,99.42,100.0,100.0,87.5,100.0,3.57,68.42,113.71]],
       "W46":[[94.0,15.03,89.47,87.13,98.28,103.0,60.0,100.0,0.0,100.0,109.01],[94.0,9.32,100.0,98.29,96.08,97.0,70.0,100.0,0.0,86.36,113.42],[94.0,5.59,100.0,99.72,96.43,117.0,87.5,100.0,0.0,56.1,124.54]],
       "W47":[[94.0,16.38,90.48,83.96,98.28,103.0,60.0,100.0,0.0,100.0,106.91],[94.0,7.82,100.0,100.0,96.08,97.0,70.0,100.0,0.0,100.0,120.67],[94.0,3.28,100.0,100.0,96.43,117.0,87.5,100.0,0.0,100.0,132.2]],
-      "W48":[[94.23,15.81,88.46,83.76,99.31,109.0,60.0,100.0,1.94,100.0,97.95],[92.97,10.54,97.62,95.37,96.46,100.0,70.0,100.0,0.0,100.0,116.47],[94.76,5.36,99.02,98.37,95.38,117.0,87.5,100.0,0.0,100.0,129.58]],
+      "W48":[[94.23,15.37,90.32,85.3,99.36,161.0,60.0,100,3.65,96.96],[92.97,10.53,96.88,94.79,97.5,138.0,70.0,100,1.07,100],[94.76,5.16,99.17,98.62,98.55,126.0,87.5,100,1.8,90.84]],
       "W49":[[94.23,17.35,90.32,85.3,92.31,161.0,60.0,100.0,2.17,100.0,103.27],[92.97,17.31,100.0,100.0,84.85,138.0,70.0,100.0,4.55,72.73,100.27],[94.76,7.14,100.0,98.02,94.29,126.0,87.5,100.0,0.6,100.0,125.92]],
       "W50":[[93.22,18.66,83.33,74.07,95.61,161.0,60.0,100.0,1.53,92.71,92.39],[94.25,10.73,95.83,93.98,94.12,138.0,70.0,100.0,2.08,82.08,105.19],[94.76,7.02,100.0,99.23,100.0,126.0,87.5,100.0,0.0,52.69,124.42]],
       "W51":[[93.22,17.89,87.5,82.64,98.37,152.0,60.0,100.0,0.94,96.34,105.65],[94.25,9.18,97.18,93.43,95.96,138.0,70.0,100.0,1.23,87.27,106.89],[94.76,5.9,100.0,99.44,100.0,143.0,87.5,100.0,0.0,68.92,127.72]],
-      "W52":[[93.22,17.83,91.67,83.8,98.25,152.0,60.0,100.0,0.77,99.0,107.68],[94.25,8.39,97.4,93.94,97.5,138.0,70.0,100.0,0.93,93.88,113.3],[94.76,5.83,100.0,99.44,98.67,143.0,87.5,100.0,0.47,78.29,125.37]]
+      "W52":[[93.22,17.83,91.67,83.8,98.25,152.0,60.0,100.0,0.77,99.0,107.68],[94.25,8.39,97.4,93.94,97.5,138.0,70.0,100.0,0.93,93.88,113.3],[94.76,5.83,100.0,99.44,98.67,143.0,87.5,100.0,0.47,78.29,125.37]],
+      "W53":[[85.0,18.01,92.86,89.29,99.01,165.0,60.0,100,1.93,98.12],[85.0,8.03,98.06,95.47,98.06,150.0,70.0,100,0.85,99.65],[85.0,5.98,100,98.72,100,143.0,87.5,100,1.51,88.28]]
     };
     const blank = () => Object.fromEntries(KPI_DEFS.map(k => [k.id, { C00101: null, C00102: null, C00103: null }]));
 
@@ -1019,6 +1020,9 @@ function doPost(e) {
       return key ? getWeekTotals(key)[xdvKey] : null;
     }
 
+    // KPI lũy kế theo quý: lấy số chốt của tháng cuối cùng có dữ liệu
+    const CUMULATIVE_KPIS = ["KPI_06", "KPI_07", "KPI_08"];
+
     function quarterData(year, period) {
       const values = blank(), months = {}, totals = {};
       const qMonths = quarterMonths(period.split("-")[1]);
@@ -1026,11 +1030,20 @@ function doPost(e) {
         const list = qMonths.map(m => monthValue(year, m, j, i));
         months[k.id + x.key] = list;
         const has = list.filter(v => v !== null);
-        values[k.id][x.key] = !has.length ? null : j === 0 ? vfScore(period, x.key) : Math.round(has.reduce((a, b) => a + b, 0) / has.length * 100) / 100;
+        values[k.id][x.key] = !has.length ? null
+          : k.id === "KPI_01" ? vfScore(period, x.key)
+          : CUMULATIVE_KPIS.includes(k.id) ? has[has.length - 1]
+          : Math.round(has.reduce((a, b) => a + b, 0) / has.length * 100) / 100;
       }));
+      // Tổng điểm quý = TB điểm các tháng, riêng phần KPI_01 thay bằng điểm VF của quý
+      const kscl = KPI_DEFS[0];
       XDV_LIST.forEach(x => {
-        const mScores = qMonths.map(m => getMonthTotalForXdv(year, m, x.key)).filter(v => v !== null);
-        totals[x.key] = mScores.length ? mScores.reduce((a, b) => a + b, 0) / mScores.length : null;
+        const rest = qMonths.map(m => {
+          const key = lastWeekOfMonth(year, m, x.key);
+          const total = key ? getWeekTotals(key)[x.key] : null;
+          return total === null ? null : total - calculateScore(kscl, appState.weeks[key].values.KPI_01[x.key]).score;
+        }).filter(v => v !== null);
+        totals[x.key] = rest.length ? rest.reduce((a, b) => a + b, 0) / rest.length + calculateScore(kscl, vfScore(period, x.key)).score : null;
       });
       return { values, months, totals };
     }
@@ -1085,7 +1098,7 @@ function doPost(e) {
       const allLocked = matchingKeys.length > 0 && matchingKeys.every(k => appState.weeks[k].locked);
       if (mode === "quarter") {
         const qd = quarterData(year, periodVal);
-        return { totals: qd.totals, label: `${periodVal.split("-")[1]}/${year}: trung bình điểm các tháng trong quý`, locked: allLocked, archiveLocked: false, values: qd.values, refTitle: `${periodVal.split("-")[1]}/${year}` };
+        return { totals: qd.totals, label: `${periodVal.split("-")[1]}/${year}: trung bình điểm các tháng, KPI_01 theo điểm VF`, locked: allLocked, archiveLocked: false, values: qd.values, refTitle: `${periodVal.split("-")[1]}/${year}` };
       }
       const totals = {}, values = blank(), used = [];
       const m = Number(periodVal.split("-T")[1]);
@@ -1111,7 +1124,7 @@ function doPost(e) {
         const list = q.months[k.id + x.key];
         const before = list.slice(0, 2).filter(v => v !== null);
         const n = before.length + 1;
-        const need = k.target * n - before.reduce((a, b) => a + b, 0);
+        const need = CUMULATIVE_KPIS.includes(k.id) ? k.target : k.target * n - before.reduce((a, b) => a + b, 0);
         const possible = k.op === "<=" ? need >= 0 : (k.id === "KPI_06" || need <= 100);
         const gain = calculateScore(k, k.target).score - res.score;
         rows.push({
@@ -1122,7 +1135,7 @@ function doPost(e) {
       rows.sort((a, b) => b.gain - a.gain);
       document.getElementById("improve-card").innerHTML = `
         <h3 class="font-bold text-vfnavy">KPI cần cải thiện trước khi chốt ${period.split("-")[1]}/${year}</h3>
-        <div class="flex flex-wrap gap-3 my-3 text-xs">KSCL do VF chấm (mặc định 85%): ${XDV_LIST.map(x => `<label>${x.code} <input type="number" min="0" max="100" data-vf="${x.key}" value="${vfScore(period, x.key)}" class="w-20 border border-slate-300 rounded-lg px-2 py-1"></label>`).join("")}</div>
+        <div class="flex flex-wrap gap-3 my-3 text-xs">KSCL do VF chấm, áp dụng cả quý (không chấm = 85%): ${XDV_LIST.map(x => `<label>${x.code} <input type="number" min="0" max="100" data-vf="${x.key}" value="${vfScore(period, x.key)}" class="w-20 border border-slate-300 rounded-lg px-2 py-1"></label>`).join("")}</div>
         <div class="overflow-x-auto"><table class="w-full text-sm"><thead class="text-xs text-slate-500"><tr><th class="p-2 text-left">XDV</th><th class="p-2 text-left">KPI</th><th class="p-2">Quý đang đạt</th><th class="p-2">Tháng cuối (%)</th><th class="p-2">Tháng cuối cần đạt</th><th class="p-2">Điểm thêm</th></tr></thead><tbody>${rows.map(r => r.html).join("") || '<tr><td class="p-2" colspan="6">Chưa có KPI nào dưới chỉ tiêu, hoặc quý chưa có dữ liệu.</td></tr>'}</tbody></table></div>`;
       document.querySelectorAll("[data-vf]").forEach(i => i.addEventListener("change", () => {
         const v = Math.min(100, Math.max(0, Number(i.value || 85)));
@@ -1144,7 +1157,7 @@ function doPost(e) {
 
       document.getElementById("period-policy-banner").innerHTML = `
         <span>Đang xem: <strong class="text-vfnavy">${periodData.label}</strong></span>
-        <span class="font-semibold ${periodData.archiveLocked ? "text-amber-700" : "text-emerald-700"}">${periodData.archiveLocked ? "🔒 Đã lưu trữ (chỉ xem)" : "Quy tắc: Tháng lấy tuần cuối • Quý lấy trung bình 3 tháng"}</span>`;
+        <span class="font-semibold ${periodData.archiveLocked ? "text-amber-700" : "text-emerald-700"}">${periodData.archiveLocked ? "🔒 Đã lưu trữ (chỉ xem)" : "Quy tắc: Tháng lấy tuần cuối • Quý: TB 3 tháng; KPI_01 theo VF; KPI_06–08 lấy số chốt cuối quý"}</span>`;
 
       document.getElementById("header-status-badge").innerHTML = `
         <span>Kỳ <strong class="text-white">${periodVal}</strong></span><span class="text-white/40">|</span>
